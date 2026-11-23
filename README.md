@@ -10,6 +10,7 @@ I'm building Burrow to learn more about TCP networking, concurrency, memory mana
 - Multiple concurrent TCP clients
 - Thread-safe access with `Arc` and `RwLock`
 - Simple text-based command protocol
+- Key expiration with `SETEX`
 
 ## Getting Started
 
@@ -32,11 +33,14 @@ nc 127.0.0.1 8080
 ```text
 SET name Burrow
 GET name
+SETEX session 60 temporary value
 DELETE name
 QUIT
 ```
 
-`SET` supports values containing spaces.
+`SET` and `SETEX` support values containing spaces.
+
+`SETEX <key> <seconds> <value>` stores a value that expires after the specified duration.
 
 ## Current Limitations
 
@@ -44,7 +48,8 @@ Burrow is an educational project, not a production-ready database.
 
 - Data is lost when the server stops.
 - Uses a custom text protocol, not Redis RESP.
-- No persistence, TTL, or memory limits yet.
+- No persistence or memory limits yet.
+- Expired keys are removed only when accessed.
 
 ## License
 
