@@ -11,6 +11,7 @@ I'm building Burrow to learn more about TCP networking, concurrency, memory mana
 - Thread-safe access with `Arc` and `RwLock`
 - Simple text-based command protocol
 - Key expiration with `SETEX`
+- Automatic cleanup of expired keys through a background thread
 
 ## Getting Started
 
@@ -49,7 +50,7 @@ Burrow is an educational project, not a production-ready database.
 - Data is lost when the server stops.
 - Uses a custom text protocol, not Redis RESP.
 - No persistence or memory limits yet.
-- Expired keys are removed only when accessed.
+- Expiration cleanup scans the entire store every second.
 
 ## License
 
